@@ -1,0 +1,65 @@
+{
+  "name": "bb-plugin-reply-narrator",
+  "version": "0.2.0",
+  "type": "module",
+  "keywords": [
+    "bb-plugin",
+    "text-to-speech",
+    "accessibility",
+    "tts",
+    "offline",
+    "english",
+    "russian"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Reply Narrator",
+    "description": "Listen to English and Russian replies with local voices. Start or stop playback from the message actions.",
+    "branding": {
+      "icon": "./speaker.svg",
+      "experimental_icons": {
+        "speaker": "./speaker.svg",
+        "stop": "./stop.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "screenshots": [
+      "./screenshots/read.png",
+      "./screenshots/stop-ru.png"
+    ]
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^13.0.3",
+    "cron-parser": "^5.5.0",
+    "hono": "^4.11.9",
+    "typescript": "^5.7.0",
+    "@pierre/diffs": "~1.7.2",
+    "sonner": "^2.0.8"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-strip-types --test speech.test.mjs engines.test.mjs",
+    "check": "tsc --noEmit",
+    "build": "bb plugin build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/v1teka/bb-plugin-reply-narrator.git"
+  }
+}
